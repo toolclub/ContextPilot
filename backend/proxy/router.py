@@ -7,9 +7,9 @@ def detect_api_type(path: str) -> str:
 
     返回：'anthropic'、'openai' 或 'unknown'
     """
-    if "/v1/messages" in path:
+    if "v1/messages" in path:
         return "anthropic"
-    elif "/v1/chat/completions" in path:
+    elif "v1/chat/completions" in path:
         return "openai"
     else:
         return "unknown"
