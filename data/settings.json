@@ -1,0 +1,14 @@
+{
+  "proxy_port": 8090,
+  "dashboard_port": 3000,
+  "target_url": "https://api.anthropic.com",
+  "auto_open_browser": true,
+  "notifications": {
+    "context_warn": true,
+    "duplicate_detected": true
+  },
+  "context_window": {
+    "mode": "auto",
+    "manual_size": 200000
+  }
+}

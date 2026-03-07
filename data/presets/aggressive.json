@@ -1,0 +1,65 @@
+{
+  "name": "aggressive",
+  "label": "激进模式",
+  "description": "最大压缩，适合上下文经常爆的用户",
+  "active_preset": "aggressive",
+  "history_compression": {
+    "enabled": true,
+    "keep_recent_turns": 4,
+    "summary_max_chars": 80,
+    "code_block_threshold": 5,
+    "preserve_keywords": [
+      "error",
+      "bug",
+      "fix"
+    ]
+  },
+  "tool_result_trimming": {
+    "enabled": true,
+    "code_file": {
+      "max_lines": 80,
+      "fold_function_body_threshold": 10,
+      "keep_signatures": true,
+      "keep_imports": true,
+      "keep_docstrings": false
+    },
+    "command_output": {
+      "max_lines": 60,
+      "head_lines": 15,
+      "tail_lines": 15,
+      "keep_errors": true
+    },
+    "json": {
+      "max_value_length": 50
+    },
+    "log": {
+      "keep_levels": [
+        "ERROR",
+        "WARN"
+      ],
+      "tail_lines": 10
+    }
+  },
+  "dedup": {
+    "enabled": true,
+    "exact_match": true,
+    "same_file": true,
+    "similar_content": true,
+    "similarity_threshold": 0.85
+  },
+  "priority_eviction": {
+    "enabled": true,
+    "thresholds": {
+      "level1": 0.6,
+      "level2": 0.75,
+      "level3": 0.85
+    },
+    "eviction_order": [
+      "early_history",
+      "mcp_schema",
+      "tool_results",
+      "recent_history",
+      "current_files"
+    ]
+  }
+}
