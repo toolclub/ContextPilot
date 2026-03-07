@@ -1,0 +1,69 @@
+{
+  "name": "conservative",
+  "label": "保守模式",
+  "description": "只去重和折叠明显冗余，最大保留上下文",
+  "active_preset": "conservative",
+  "history_compression": {
+    "enabled": true,
+    "keep_recent_turns": 12,
+    "summary_max_chars": 300,
+    "code_block_threshold": 30,
+    "preserve_keywords": [
+      "error",
+      "bug",
+      "fix",
+      "important",
+      "decision",
+      "architecture"
+    ]
+  },
+  "tool_result_trimming": {
+    "enabled": true,
+    "code_file": {
+      "max_lines": 300,
+      "fold_function_body_threshold": 50,
+      "keep_signatures": true,
+      "keep_imports": true,
+      "keep_docstrings": true
+    },
+    "command_output": {
+      "max_lines": 200,
+      "head_lines": 50,
+      "tail_lines": 50,
+      "keep_errors": true
+    },
+    "json": {
+      "max_value_length": 200
+    },
+    "log": {
+      "keep_levels": [
+        "ERROR",
+        "WARN",
+        "INFO"
+      ],
+      "tail_lines": 50
+    }
+  },
+  "dedup": {
+    "enabled": true,
+    "exact_match": true,
+    "same_file": false,
+    "similar_content": false,
+    "similarity_threshold": 0.95
+  },
+  "priority_eviction": {
+    "enabled": true,
+    "thresholds": {
+      "level1": 0.9,
+      "level2": 0.95,
+      "level3": 0.98
+    },
+    "eviction_order": [
+      "early_history",
+      "mcp_schema",
+      "tool_results",
+      "recent_history",
+      "current_files"
+    ]
+  }
+}

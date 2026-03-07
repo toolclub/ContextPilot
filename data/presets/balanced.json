@@ -1,0 +1,69 @@
+
+{
+  "name": "balanced",
+  "label": "均衡模式",
+  "description": "推荐，平衡压缩率与信息保留",
+  "active_preset": "balanced",
+  "history_compression": {
+    "enabled": true,
+    "keep_recent_turns": 8,
+    "summary_max_chars": 150,
+    "code_block_threshold": 10,
+    "preserve_keywords": [
+      "error",
+      "bug",
+      "fix",
+      "important",
+      "decision",
+      "architecture"
+    ]
+  },
+  "tool_result_trimming": {
+    "enabled": true,
+    "code_file": {
+      "max_lines": 150,
+      "fold_function_body_threshold": 20,
+      "keep_signatures": true,
+      "keep_imports": true,
+      "keep_docstrings": true
+    },
+    "command_output": {
+      "max_lines": 100,
+      "head_lines": 30,
+      "tail_lines": 30,
+      "keep_errors": true
+    },
+    "json": {
+      "max_value_length": 100
+    },
+    "log": {
+      "keep_levels": [
+        "ERROR",
+        "WARN"
+      ],
+      "tail_lines": 20
+    }
+  },
+  "dedup": {
+    "enabled": true,
+    "exact_match": true,
+    "same_file": true,
+    "similar_content": false,
+    "similarity_threshold": 0.9
+  },
+  "priority_eviction": {
+    "enabled": true,
+    "thresholds": {
+      "level1": 0.75,
+      "level2": 0.85,
+      "level3": 0.92
+    },
+    "eviction_order": [
+      "early_history",
+      "mcp_schema",
+      "tool_results",
+      "recent_history",
+      "current_files"
+    ]
+  }
+}
