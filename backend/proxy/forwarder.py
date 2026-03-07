@@ -83,9 +83,12 @@ async def forward_request(
     # 发送请求，不自动读取响应体（支持 streaming）
     response = await client.send(req, stream=True)
 
-    # 构建响应 headers（去掉 transfer-encoding，避免与 StreamingResponse 冲突）
+    # 构建响应 headers
+    # 去掉 transfer-encoding（避免与 StreamingResponse 冲突）
+    # 去掉 content-encoding（httpx 的 aiter_bytes/aread 已自动解压，不能重复告知客户端再解压）
     response_headers = dict(response.headers)
     response_headers.pop("transfer-encoding", None)
+    response_headers.pop("content-encoding", None)
 
     # 检查是否为 streaming 响应（SSE）
     content_type = response.headers.get("content-type", "")
