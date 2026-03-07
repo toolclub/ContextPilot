@@ -13,6 +13,8 @@
 - 每次读取一个文件，几百行代码全部塞进了上下文
 - 同一个文件被读取了三次，三份完整内容全在上下文里
 - 工具调用的返回结果越来越多，token 消耗飞速增长
+  <img width="3826" height="1068" alt="image" src="https://github.com/user-attachments/assets/7c8d6954-c9be-4d9d-852c-eab3b181d19d" />
+
 
 **ContextPilot 就是为了解决这个问题的。**
 
